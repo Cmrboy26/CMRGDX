@@ -20,7 +20,6 @@ import net.cmrgdx.server.ServerGameProcessor;
 import net.cmrgdx.server.layers.AESSecurityLayer;
 import net.cmrgdx.server.layers.RSASecurityLayer;
 import net.cmr.main.testimplementation.TestApp;
-import net.cmrgdx.testimplementation.examplegame.entities.*;
 import net.cmrgdx.util.StageContainer;
 
 import java.io.IOException;

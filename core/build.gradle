@@ -1,15 +1,6 @@
 [compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
 eclipse.project.name = appName + '-core'
 
-apply plugin: 'java-library'
-apply plugin: 'maven-publish'
-group = 'com.github.cmrboy26'
-version = '2.0'
-
-repositories {
-  mavenCentral()
-}
-
 dependencies {
   api "com.badlogicgames.gdx-controllers:gdx-controllers-core:$gdxControllersVersion"
   api "com.badlogicgames.gdx:gdx-ai:$aiVersion"
@@ -34,12 +25,4 @@ dependencies {
 java {
   withSourcesJar()
   withJavadocJar()
-}
-
-publishing {
-  publications {
-    maven(MavenPublication) {
-      from components.java
-    }
-  }
 }

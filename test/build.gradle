@@ -17,7 +17,8 @@ dependencies {
   api "com.github.tommyettinger:regexodus:$regExodusVersion"
   api "com.github.tommyettinger:textratypist:$textratypistVersion"
 
-  //implementation 'com.github.YOUR_USERNAME:YOUR_REPO_NAME:YOUR_VERSION'
+  //implementation 'com.github.cmrboy26:cmrgdx:master-SNAPSHOT'
+  implementation project(':core')
 
   if(enableGraalNative == 'true') {
     implementation "io.github.berstanio:gdx-svmhelper-annotations:$graalHelperVersion"

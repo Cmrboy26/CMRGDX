@@ -57,6 +57,10 @@ configure(subprojects) {
 subprojects {
   version = "$projectVersion"
   ext.appName = 'CMRGDX'
+
+  group 'com.github.cmrboy26'
+  version '1.0.0'
+
   repositories {
     mavenCentral()
 //    maven { url 'https://s01.oss.sonatype.org' }
@@ -72,12 +76,32 @@ subprojects {
 eclipse.project.name = 'CMRGDX' + '-parent'
 
 apply plugin: 'java'
-apply plugin: 'maven-publish'
 
-publishing {
-  publications {
-    maven(MavenPublication) {
-      from components.java
+project(':core') {
+  apply plugin: 'maven-publish'
+
+  publishing {
+    publications {
+      mavenJava(MavenPublication) {
+        from components.java
+
+        groupId = project.group
+        artifactId = project.name
+        version = project.version
+      }
+    }
+    repositories {
+      mavenLocal()
     }
   }
+}
+
+project(':lwjgl3') {
+  tasks.withType(PublishToMavenRepository).configureEach { enabled = false }
+  tasks.withType(PublishToMavenLocal).configureEach { enabled = false }
+}
+
+project(':test') {
+  tasks.withType(PublishToMavenRepository).configureEach { enabled = false }
+  tasks.withType(PublishToMavenLocal).configureEach { enabled = false }
 }
